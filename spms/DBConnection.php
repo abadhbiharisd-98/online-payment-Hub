@@ -94,7 +94,7 @@ if (!class_exists('PGConnectionWrapper')) {
                     $inQuote = !$inQuote;
                     $out .= $ch;
                 } elseif ($ch === '`' && !$inQuote) {
-                    continue;
+                    $out .= '"';
                 } else {
                     $out .= $ch;
                 }

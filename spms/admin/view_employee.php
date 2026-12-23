@@ -14,7 +14,7 @@
 </style>
 <?php 
 require_once('./../DBConnection.php');
-$qry = $conn->query("SELECT e.*,CONCAT(e.lastname , ', ' , e.firstname , ' ' , COALESCE(e.middlename,'')) as `name`,d.name as dept, dd.name as desg FROM `employee_list`e INNER JOIN `department_list` d on e.department_id = d.department_id inner join `designation_list` dd on e.designation_id = dd.designation_id where e.employee_id = '{$_GET['id']}'")->fetch_array();
+$qry = $conn->query("SELECT e.*,CONCAT(e.lastname , ', ' , e.firstname , ' ' , COALESCE(e.middlename,'')) as `name`,d.name as dept, dd.name as desg FROM `employee_list` e INNER JOIN `department_list` d on e.department_id = d.department_id inner join `designation_list` dd on e.designation_id = dd.designation_id where e.employee_id = '{$_GET['id']}'")->fetch_array();
 foreach($qry as $k => $v){
     if(!is_numeric($k))
     $$k = $v;

@@ -30,7 +30,7 @@
             </thead>
             <tbody>
                 <?php 
-                $sql = "SELECT e.*,CONCAT(e.lastname, ', ', e.firstname, ' ', COALESCE(e.middlename,'')) as `name`,d.name as dept, dd.name as desg FROM `employee_list`e INNER JOIN `department_list` d on e.department_id = d.department_id inner join `designation_list` dd on e.designation_id = dd.designation_id  order by CONCAT(e.lastname, ', ', e.firstname, ' ', COALESCE(e.middlename,'')) asc";
+                $sql = "SELECT e.*,CONCAT(e.lastname, ', ', e.firstname, ' ', COALESCE(e.middlename,'')) as `name`,d.name as dept, dd.name as desg FROM `employee_list` e INNER JOIN `department_list` d on e.department_id = d.department_id inner join `designation_list` dd on e.designation_id = dd.designation_id  order by CONCAT(e.lastname, ', ', e.firstname, ' ', COALESCE(e.middlename,'')) asc";
                 $qry = $conn->query($sql);
                 $i = 1;
                     while($row = $qry->fetch_assoc()):
