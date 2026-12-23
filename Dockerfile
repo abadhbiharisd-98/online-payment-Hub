@@ -1,14 +1,15 @@
 FROM php:8.1-apache
 
-# Install MariaDB server & client, and PHP GD dependencies
+# Install MariaDB server & client, PostgreSQL client libs, and PHP GD/DB extensions
 RUN apt-get update && apt-get install -y \
     mariadb-server \
     mariadb-client \
+    libpq-dev \
     libpng-dev \
     libjpeg-dev \
     libfreetype6-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) gd mysqli pdo pdo_mysql \
+    && docker-php-ext-install -j$(nproc) gd mysqli pdo pdo_mysql pdo_pgsql pgsql \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Point Apache DocumentRoot directly to the spms folder

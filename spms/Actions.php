@@ -481,7 +481,7 @@ Class Actions extends DBConnection{
     function get_tax(){
         extract($_POST);
 
-        $sql = "SELECT fixed_tax,percentage_over FROM `tax_table_list` where '{$amount}' BETWEEN range_from and range_to and payroll_type = '{$ptype}' order by unix_timestamp(effective_date) desc limit 1";
+        $sql = "SELECT fixed_tax,percentage_over FROM `tax_table_list` where '{$amount}' BETWEEN range_from and range_to and payroll_type = '{$ptype}' order by effective_date desc limit 1";
         $result = $this->db->query($sql)->fetch_array();
         if($result){
             $tax = $result['fixed_tax'];

@@ -39,7 +39,7 @@
             </thead>
             <tbody>
                 <?php 
-                $sql = "SELECT * FROM tax_table_list order by unix_timestamp(effective_date) desc, range_from asc,range_to asc";
+                $sql = "SELECT * FROM tax_table_list order by effective_date desc, range_from asc,range_to asc";
                 $qry = $conn->query($sql);
                 $i = 1;
                     while($row = $qry->fetch_assoc()):

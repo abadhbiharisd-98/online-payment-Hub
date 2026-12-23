@@ -1,8 +1,12 @@
 #!/bin/bash
 set -e
 
-# Case 1: Internal MariaDB (Local/Fallback mode)
-if [ -z "$DB_HOST" ] || [ "$DB_HOST" = "localhost" ] || [ "$DB_HOST" = "127.0.0.1" ]; then
+# Case 1: External PostgreSQL (Neon / DATABASE_URL / DB_CONNECTION=pgsql)
+if [ -n "$DATABASE_URL" ] || [ "$DB_CONNECTION" = "pgsql" ] || [ "$DB_PORT" = "5432" ] || echo "$DB_HOST" | grep -qi "neon.tech"; then
+    echo "Configured for external PostgreSQL database (Neon/Render). Skipping MariaDB startup."
+
+# Case 2: Internal MariaDB (Local/Fallback mode)
+elif [ -z "$DB_HOST" ] || [ "$DB_HOST" = "localhost" ] || [ "$DB_HOST" = "127.0.0.1" ]; then
     echo "Starting internal MariaDB service..."
     service mariadb start
 
